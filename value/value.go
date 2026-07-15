@@ -52,8 +52,8 @@ func (s *ValueFactor) Describe() engine.StrategyDescription {
 		ShortCode:   "val",
 		Description: description,
 		Source:      "https://doi.org/10.1111/j.1540-6261.1992.tb04398.x",
-		Version:     "1.1.0",
-		VersionDate: time.Date(2026, 5, 4, 0, 0, 0, 0, time.UTC),
+		Version:     "1.1.1",
+		VersionDate: time.Date(2026, 7, 14, 0, 0, 0, 0, time.UTC),
 		Schedule:    "@quarterend",
 		Benchmark:   "SPY",
 	}
