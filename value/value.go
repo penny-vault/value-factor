@@ -35,10 +35,10 @@ var description string
 // ValueFactor implements an earnings yield (EBIT/EV) value factor strategy.
 // It ranks stocks by EV/EBIT ratio and buys the cheapest stocks (lowest ratio).
 type ValueFactor struct {
-	IndexName   string `pvbt:"index" desc:"Stock index universe to select from" default:"us-tradable" suggest:"SPX=SPX|NDX=NDX|us-tradable=us-tradable"`
+	IndexName   string `pvbt:"index" desc:"Stock index universe to select from" default:"us-tradable" suggest:"SPX=SPX|NDX=NDX|us-tradable=us-tradable" choices:"us-tradable|SPX|NDX"`
 	TopHoldings int    `pvbt:"top-holdings" desc:"Number of cheapest stocks to hold" default:"50" suggest:"SPX=50|NDX=10"`
 	SectorCap   int    `pvbt:"sector-cap" desc:"Maximum holdings per GICS sector (0 disables the cap)" default:"4" suggest:"Vanilla=0"`
-	MinFScore   int    `pvbt:"min-fscore" desc:"Minimum Piotroski F-score (0-9) required to hold a stock; 0 disables the screen" default:"6" suggest:"Vanilla=0"`
+	MinFScore   int    `pvbt:"min-fscore" desc:"Minimum Piotroski F-score (0-9) required to hold a stock; 0 disables the screen" default:"6" suggest:"Vanilla=0" min:"0" max:"9"`
 }
 
 func (s *ValueFactor) Name() string {
@@ -52,8 +52,8 @@ func (s *ValueFactor) Describe() engine.StrategyDescription {
 		ShortCode:   "val",
 		Description: description,
 		Source:      "https://doi.org/10.1111/j.1540-6261.1992.tb04398.x",
-		Version:     "1.1.1",
-		VersionDate: time.Date(2026, 7, 14, 0, 0, 0, 0, time.UTC),
+		Version:     "1.2.0",
+		VersionDate: time.Date(2026, 12, 2, 0, 0, 0, 0, time.UTC),
 		Schedule:    "@quarterend",
 		Benchmark:   "SPY",
 	}
